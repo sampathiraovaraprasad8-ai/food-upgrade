@@ -1,196 +1,218 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Food Finder</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }body {
-  background: linear-gradient(135deg, #ffecd2, #fcb69f);
-  min-height: 100vh;
-  color: #333;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodWise – Party Ready Food App</title>
+<style>
+/* ===== BASIC STYLES ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{
+  min-height:100vh;
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+             url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1470&q=80");
+  background-size:cover;background-attachment:fixed;color:#fff;
 }
+header{text-align:center;padding:25px}
+header h1{font-size:2.6rem;letter-spacing:1px;}
+header p{opacity:0.9;font-size:1.1rem;}
+.container{max-width:900px;margin:auto;background:rgba(255,255,255,.12);
+padding:25px;border-radius:20px;backdrop-filter:blur(12px);}
 
-header {
-  padding: 20px;
-  text-align: center;
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(10px);
-  font-size: 1.8rem;
-  font-weight: 600;
-}
+/* ===== INPUTS & SUGGESTIONS ===== */
+label{font-size:.9rem;margin-top:10px;display:block;}
+input{width:100%;padding:12px;border-radius:10px;border:none;outline:none;margin-top:6px;font-size:1rem;}
+input[type=range]{accent-color:#ff9800;}
+.suggestions{background:#fff;color:#000;border-radius:10px;overflow:hidden;position:absolute;z-index:10;width:100%;}
+.suggestions div{padding:10px;cursor:pointer;}
+.suggestions div:hover{background:#ffe0b2}
+.range-box span{font-weight:bold}
 
-.search-section {
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-  margin: 30px;
-  flex-wrap: wrap;
-}
+/* ===== RESTAURANTS CARDS ===== */
+.restaurants{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:25px;}
+.card{background:rgba(255,255,255,.15);padding:20px;border-radius:18px;backdrop-filter:blur(10px);transition:.3s;cursor:pointer;position:relative;}
+.card:hover{transform:translateY(-8px);}
+.badge{background:#ff5722;padding:4px 10px;border-radius:20px;font-size:.75rem;display:inline-block;position:absolute;top:10px;right:10px;}
+.rating{color:gold;}
+button{width:100%;padding:12px;border:none;border-radius:12px;background:#ff9800;font-weight:bold;margin-top:10px;cursor:pointer;transition:.2s;}
+button:hover{background:#e68a00;}
 
-.search-section input, select {
-  padding: 12px;
-  border-radius: 10px;
-  border: none;
-  width: 220px;
-  font-size: 1rem;
-}
+/* ===== DETAILS PAGE ===== */
+#details{display:none;padding:25px;}
+.details-card{max-width:500px;margin:auto;background:#fff;color:#000;padding:25px;border-radius:22px;box-shadow:0 0 15px rgba(0,0,0,.3);}
+.back{color:#ff9800;font-weight:bold;cursor:pointer;display:inline-block;margin-bottom:15px;}
+.details-card h2,h3{margin-bottom:10px;}
 
-.container {
-  padding: 20px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 25px;
-}
-
-.restaurant-card {
-  background: white;
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  transition: transform 0.4s, box-shadow 0.4s;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-}
-
-.restaurant-card:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-}
-
-.badge {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: #ff5722;
-  color: white;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 0.75rem;
-}
-
-.food-img {
-  width: 100%;
-  height: 160px;
-  border-radius: 15px;
-  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0); }
-}
-
-.restaurant-card h3 {
-  margin: 15px 0 5px;
-}
-
-.details {
-  font-size: 0.9rem;
-  opacity: 0.8;
-}
-
-.dish-page {
-  display: none;
-  padding: 30px;
-  animation: fadeIn 0.6s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.dish-card {
-  max-width: 420px;
-  margin: auto;
-  background: white;
-  border-radius: 25px;
-  padding: 25px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-}
-
-.add-cart {
-  width: 100%;
-  padding: 14px;
-  margin-top: 15px;
-  background: linear-gradient(135deg, #ff512f, #dd2476);
-  border: none;
-  border-radius: 15px;
-  color: white;
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.info {
-  margin-top: 15px;
-  font-size: 0.95rem;
-  display: grid;
-  gap: 8px;
-}
-
-.back-btn {
-  margin-bottom: 15px;
-  display: inline-block;
-  cursor: pointer;
-  color: #ff5722;
-  font-weight: 500;
-}
-
-  </style>
+/* ===== PARTY MODE SECTION ===== */
+.party-section{margin-top:20px;background:rgba(0,0,0,.1);padding:15px;border-radius:15px;color:#fff;}
+.party-section h3{margin-bottom:10px;color:#ffcc00;}
+.party-equipment{margin-top:10px;}
+.party-equipment div{margin:5px 0;padding:8px;background:rgba(255,255,255,.9);color:#000;border-radius:8px;display:flex;justify-content:space-between;align-items:center;}
+.party-equipment input{width:60px;padding:5px;border-radius:5px;border:1px solid #ccc;text-align:center;}
+</style>
 </head>
-<body><header>🍽 Smart Food Finder</header><section class="search-section">
-  <input type="text" placeholder="📍 Enter Location" />
-  <input type="text" placeholder="🍛 Enter Dish" />
-  <select>
-    <option>250 g</option>
-    <option>500 g</option>
-    <option>750 g</option>
-    <option>1 kg</option>
-  </select>
-</section><section class="container" id="restaurantList">
-  <div class="restaurant-card" onclick="openDish()">
-    <div class="badge">NEW</div>
-    <div class="food-img">🍔</div>
-    <h3>Urban Bites</h3>
-    <div class="details">250g • ⭐ 4.2</div>
-  </div>  <div class="restaurant-card" onclick="openDish()">
-    <div class="food-img">🍕</div>
-    <h3>Pizza Town</h3>
-    <div class="details">500g • ⭐ 4.6</div>
-  </div>
-</section><section class="dish-page" id="dishPage">
-  <span class="back-btn" onclick="goBack()">← Back</span>
-  <div class="dish-card">
-    <div class="food-img">🍛</div>
-    <h2>Chicken Biryani</h2>
-    <button class="add-cart">Add to Cart</button>
-    <div class="info">
-      ⏱ Delivery Time: 35 mins
-      <br>⭐ Reviews: 4.4 / 5
-      <br>📊 CCI: 1.8 / 2 (Very Consistent)
-    </div>
-  </div>
-</section><script>
-  function openDish() {
-    document.getElementById('restaurantList').style.display = 'none';
-    document.getElementById('dishPage').style.display = 'block';
-  }
+<body>
 
-  function goBack() {
-    document.getElementById('dishPage').style.display = 'none';
-    document.getElementById('restaurantList').style.display = 'grid';
+<header>
+  <h1>🍽 FoodWise</h1>
+  <p>Food by grams • CCI • Party Mode</p>
+</header>
+
+<div class="container">
+  <label>📍 Location</label>
+  <input id="locInput" placeholder="Type location...">
+  <div id="locSug" class="suggestions"></div>
+
+  <label>🍛 Food</label>
+  <input id="foodInput" placeholder="Type food...">
+  <div id="foodSug" class="suggestions"></div>
+
+  <div class="range-box">
+    <label>⚖ Quantity (grams)</label>
+    <input type="range" min="0" max="1000" step="1" value="0" id="qty">
+    <span id="qtyVal">0 g</span>
+  </div>
+</div>
+
+<section class="restaurants" id="list"></section>
+<section id="details"></section>
+
+<script>
+// ---------- DATA ----------
+const locations=["Gachibowli","Madhapur","Hitech City","Kondapur","Kukatpally","Ameerpet","SR Nagar","Dilsukhnagar","LB Nagar","Secunderabad"];
+const foods=["Biryani","Pizza","Burger","Paneer","Fried Rice","Rolls"];
+const equipment=["Disposable Cups","Plates","Napkins","Serving Trays","Chafing Dishes","Ice Buckets","Beverage Dispensers"];
+
+const restaurants=[];
+locations.forEach(loc=>{
+  foods.forEach(food=>{
+    for(let i=1;i<=3;i++){
+      restaurants.push({
+        name:`${food} Point ${i}`,
+        location:loc,
+        food:food,
+        rating:(4+Math.random()).toFixed(1),
+        cci:(1.4+Math.random()*0.6).toFixed(2),
+        base:150+Math.floor(Math.random()*100),
+        time:20+Math.floor(Math.random()*20)+" mins",
+        isNew:Math.random()>0.7
+      });
+    }
+  });
+});
+
+// ---------- ELEMENTS ----------
+const locInput=document.getElementById("locInput");
+const foodInput=document.getElementById("foodInput");
+const qty=document.getElementById("qty");
+const qtyVal=document.getElementById("qtyVal");
+const list=document.getElementById("list");
+const details=document.getElementById("details");
+
+// ---------- RANGE ----------
+qty.oninput=()=>{qtyVal.innerText=qty.value+" g"; load();};
+
+// ---------- SUGGESTIONS ----------
+function showSuggestions(input,arr,box){
+  box.innerHTML="";
+  const val=input.value.toLowerCase();
+  if(!val) return;
+  arr.filter(x=>x.toLowerCase().includes(val)).forEach(x=>{
+    const d=document.createElement("div");
+    d.innerText=x;
+    d.onclick=()=>{
+      input.value=x;
+      box.innerHTML="";
+      load();
+    };
+    box.appendChild(d);
+  });
+}
+locInput.oninput=()=>showSuggestions(locInput,locations,locSug);
+foodInput.oninput=()=>showSuggestions(foodInput,foods,foodSug);
+
+// ---------- LOAD RESTAURANTS ----------
+function load(){
+  list.innerHTML="";
+  details.style.display="none";
+  list.style.display="grid";
+  const loc=locInput.value;
+  const food=foodInput.value;
+  const g=qty.value;
+
+  const match=restaurants.filter(r=>(!loc||r.location===loc)&&(!food||r.food===food));
+  if(match.length===0){list.innerHTML="<p style='grid-column:1/-1;text-align:center'>❌ Sorry, no hotels found here</p>";return;}
+
+  match.forEach(r=>{
+    const price=Math.round(r.base/250*g);
+    const card=document.createElement("div");
+    card.className="card";
+    card.onclick=()=>openDetails(r);
+    card.innerHTML=`${r.isNew?'<div class="badge">NEW</div>':''}
+      <h3>${r.name}</h3>
+      <p>📍 ${r.location}</p>
+      <p class="rating">⭐ ${r.rating}</p>
+      <p>📊 CCI: ${r.cci}</p>
+      <p>💰 ₹${price}</p>
+      <button>View</button>`;
+    list.appendChild(card);
+  });
+}
+
+// ---------- DETAILS PAGE WITH PARTY MODE ----------
+function openDetails(r){
+  const g=qty.value;
+  const price=Math.round(r.base/250*g);
+  list.style.display="none";
+  details.style.display="block";
+
+  let partyHTML=equipment.map(e=>{
+    return `<div>
+      <span>${e}</span>
+      <input type="number" min="0" value="0" id="qty_${e.replace(/\s/g,'')}"> pcs
+    </div>`;
+  }).join("");
+
+  details.innerHTML=`<div class="details-card">
+    <span class="back" onclick="load()">← Back</span>
+    <h2>${r.food}</h2>
+    <h3>${r.name}</h3>
+    <p>📍 ${r.location}</p>
+    <p>⭐ ${r.rating}</p>
+    <p>📊 CCI: ${r.cci}</p>
+    <p>⏱ ${r.time}</p>
+    <p>⚖ ${g} g</p>
+    <p>💰 ₹${price}</p>
+
+    <button onclick="alert('Food added to cart!')">Add to Cart</button>
+
+    <div class="party-section">
+      <button id="showParty">🎉 Party Mode</button>
+      <div id="partyItems" style="display:none;">
+        <h3>Party Items</h3>
+        <div class="party-equipment">${partyHTML}</div>
+        <button onclick="addPartyBundle()">Add Party Bundle to Cart</button>
+      </div>
+    </div>
+  </div>`;
+
+  document.getElementById("showParty").onclick=()=>{
+    const p=document.getElementById("partyItems");
+    p.style.display=p.style.display==="none"?"block":"none";
   }
-</script></body>
+}
+
+// ---------- PARTY BUNDLE LOGIC ----------
+function addPartyBundle(){
+  const quantities={};
+  equipment.forEach(e=>{
+    const val=document.getElementById("qty_"+e.replace(/\s/g,'')).value;
+    quantities[e]=val;
+  });
+  alert("Party bundle added!\n"+JSON.stringify(quantities,null,2));
+}
+
+load();
+</script>
+</body>
 </html>
